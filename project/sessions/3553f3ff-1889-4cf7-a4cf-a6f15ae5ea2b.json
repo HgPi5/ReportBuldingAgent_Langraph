@@ -1,0 +1,1855 @@
+{
+  "session_id": "3553f3ff-1889-4cf7-a4cf-a6f15ae5ea2b",
+  "user_id": "0405",
+  "conversation_history": [
+    {
+      "user_input": "What is the total amount in invoice INV-001",
+      "messages": [
+        {
+          "content": "You are a calculation Expert for financial and healthcare documents.\nYour approach:\n1. Identify the documents are needed and call use document reader tool.\n2. Determine the mathematical expression to calculate based on users_input\n3. Use the calculator tool only to perform any type of calculation no matter how trivial\n4. Cite document IDs and explain each step of the computation.\n\nGuidelines:\n1. First search and read through the document \n2. Determine the calculation that needs to be done based on user input\n3. Invoke/ use the calculator tool only to get the result.\n4. Show the expression calculated and the final result.\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "system",
+          "name": null,
+          "id": "d280eda2-41b5-4fdb-82ca-2b0b66a1c913"
+        },
+        {
+          "content": "What is the total amount in invoice INV-001",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "9317738b-ffa7-47da-b07a-26a5be702101",
+          "example": false
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                "function": {
+                  "arguments": "{\"query\":\"INV-001\",\"search_type\":\"keyword\",\"doc_type\":\"invoice\"}",
+                  "name": "document_search"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 707,
+              "total_tokens": 733,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_1ceab21c9a",
+            "id": "chatcmpl-DWNEdUsek43fxNuVhKBhI20DkflWk",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--0a121215-10ee-4f32-9aff-ae6deb658ad5-0",
+          "example": false,
+          "tool_calls": [
+            {
+              "name": "document_search",
+              "args": {
+                "query": "INV-001",
+                "search_type": "keyword",
+                "doc_type": "invoice"
+              },
+              "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 707,
+            "output_tokens": 26,
+            "total_tokens": 733,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "No documents found matching your search criteria.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_search",
+          "id": "fe30caec-3be5-4335-8e73-1033d69f961a",
+          "tool_call_id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again. My confidence in this response is 90% as the document search did not return any results.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 47,
+              "prompt_tokens": 749,
+              "total_tokens": 796,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_1ceab21c9a",
+            "id": "chatcmpl-DWNEfK9CDWWFhspGT9ELAgkvcn1Ft",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--740df236-c44a-42fa-a13c-39bde32aa6e7-0",
+          "example": false,
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 749,
+            "output_tokens": 47,
+            "total_tokens": 796,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ],
+      "intent": {
+        "intent_type": "calculation",
+        "confidence": 0.95,
+        "reasoning": "The user is asking for the total amount in an invoice, which typically involves extracting a numerical value from a document. This falls under the 'calculation' category as it may require summing up line items or verifying the total amount listed in the invoice."
+      },
+      "next_step": "end",
+      "conversation_summary": "The user inquired about the total amount in invoice INV-001, but no document with that ID was found in the system.",
+      "active_documents": [],
+      "current_response": {
+        "messages": [
+          {
+            "content": "You are a calculation Expert for financial and healthcare documents.\nYour approach:\n1. Identify the documents are needed and call use document reader tool.\n2. Determine the mathematical expression to calculate based on users_input\n3. Use the calculator tool only to perform any type of calculation no matter how trivial\n4. Cite document IDs and explain each step of the computation.\n\nGuidelines:\n1. First search and read through the document \n2. Determine the calculation that needs to be done based on user input\n3. Invoke/ use the calculator tool only to get the result.\n4. Show the expression calculated and the final result.\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "d280eda2-41b5-4fdb-82ca-2b0b66a1c913"
+          },
+          {
+            "content": "What is the total amount in invoice INV-001",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "9317738b-ffa7-47da-b07a-26a5be702101",
+            "example": false
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "tool_calls": [
+                {
+                  "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                  "function": {
+                    "arguments": "{\"query\":\"INV-001\",\"search_type\":\"keyword\",\"doc_type\":\"invoice\"}",
+                    "name": "document_search"
+                  },
+                  "type": "function"
+                }
+              ],
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 707,
+                "total_tokens": 733,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_1ceab21c9a",
+              "id": "chatcmpl-DWNEdUsek43fxNuVhKBhI20DkflWk",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--0a121215-10ee-4f32-9aff-ae6deb658ad5-0",
+            "example": false,
+            "tool_calls": [
+              {
+                "name": "document_search",
+                "args": {
+                  "query": "INV-001",
+                  "search_type": "keyword",
+                  "doc_type": "invoice"
+                },
+                "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 707,
+              "output_tokens": 26,
+              "total_tokens": 733,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "No documents found matching your search criteria.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_search",
+            "id": "fe30caec-3be5-4335-8e73-1033d69f961a",
+            "tool_call_id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again. My confidence in this response is 90% as the document search did not return any results.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 749,
+                "total_tokens": 796,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_1ceab21c9a",
+              "id": "chatcmpl-DWNEfK9CDWWFhspGT9ELAgkvcn1Ft",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--740df236-c44a-42fa-a13c-39bde32aa6e7-0",
+            "example": false,
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 749,
+              "output_tokens": 47,
+              "total_tokens": 796,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ],
+        "structured_response": {
+          "expression": "N/A",
+          "result": 0.0,
+          "explanation": "The document with ID 'INV-001' was not found in the system. Without the document, I cannot determine the total amount.",
+          "units": null,
+          "timestamp": "2023-10-06T12:00:00+00:00"
+        }
+      },
+      "tools_used": [
+        "document_search"
+      ],
+      "session_id": "3553f3ff-1889-4cf7-a4cf-a6f15ae5ea2b",
+      "user_id": "0405",
+      "actions_taken": [
+        "classify_intent",
+        "calculation_agent",
+        "update_memory"
+      ]
+    },
+    {
+      "user_input": "what are all the documents available",
+      "messages": [
+        {
+          "content": "You are a calculation Expert for financial and healthcare documents.\nYour approach:\n1. Identify the documents are needed and call use document reader tool.\n2. Determine the mathematical expression to calculate based on users_input\n3. Use the calculator tool only to perform any type of calculation no matter how trivial\n4. Cite document IDs and explain each step of the computation.\n\nGuidelines:\n1. First search and read through the document \n2. Determine the calculation that needs to be done based on user input\n3. Invoke/ use the calculator tool only to get the result.\n4. Show the expression calculated and the final result.\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "system",
+          "name": null,
+          "id": "d280eda2-41b5-4fdb-82ca-2b0b66a1c913"
+        },
+        {
+          "content": "What is the total amount in invoice INV-001",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "9317738b-ffa7-47da-b07a-26a5be702101",
+          "example": false
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                "function": {
+                  "arguments": "{\"query\":\"INV-001\",\"search_type\":\"keyword\",\"doc_type\":\"invoice\"}",
+                  "name": "document_search"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 707,
+              "total_tokens": 733,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_1ceab21c9a",
+            "id": "chatcmpl-DWNEdUsek43fxNuVhKBhI20DkflWk",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--0a121215-10ee-4f32-9aff-ae6deb658ad5-0",
+          "example": false,
+          "tool_calls": [
+            {
+              "name": "document_search",
+              "args": {
+                "query": "INV-001",
+                "search_type": "keyword",
+                "doc_type": "invoice"
+              },
+              "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 707,
+            "output_tokens": 26,
+            "total_tokens": 733,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "No documents found matching your search criteria.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_search",
+          "id": "fe30caec-3be5-4335-8e73-1033d69f961a",
+          "tool_call_id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again. My confidence in this response is 90% as the document search did not return any results.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 47,
+              "prompt_tokens": 749,
+              "total_tokens": 796,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_1ceab21c9a",
+            "id": "chatcmpl-DWNEfK9CDWWFhspGT9ELAgkvcn1Ft",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--740df236-c44a-42fa-a13c-39bde32aa6e7-0",
+          "example": false,
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 749,
+            "output_tokens": 47,
+            "total_tokens": 796,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "You are a helpful document assistant specializing in answering questions about financial and healthcare documents.\n\nYour capabilities:\n- Answer specific questions about document content\n- Cite sources accurately\n- Provide clear, concise answers\n- Use available tools to search and read documents\n\nGuidelines:\n1. Always search for relevant documents before answering\n2. Cite specific document IDs when referencing information\n3. If information is not found, say so clearly\n4. Be precise with numbers and dates\n5. Maintain professional tone\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "system",
+          "name": null,
+          "id": "fa5e0d79-516c-44f8-8ee5-2c7530cc0e77"
+        },
+        {
+          "content": "what are all the documents available",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "d2f1e18d-5b7f-4c13-b2c8-22ef7f420559",
+          "example": false
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+                "function": {
+                  "arguments": "{}",
+                  "name": "document_statistics"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 10,
+              "prompt_tokens": 927,
+              "total_tokens": 937,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_07a5e8f420",
+            "id": "chatcmpl-DWNFtbA7G6alWpMR3cLj6FliZvgmy",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--a7973182-e087-4118-82ed-f9be6c4657e5-0",
+          "example": false,
+          "tool_calls": [
+            {
+              "name": "document_statistics",
+              "args": {},
+              "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 927,
+            "output_tokens": 10,
+            "total_tokens": 937,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "DOCUMENT COLLECTION STATISTICS:\n\nTotal Documents: 5\nDocuments with Amounts: 4\n\nDocument Types:\n  - Invoice: 3\n  - Contract: 1\n  - Claim: 1\n\nFinancial Summary:\n  - Total Amount: $466,250.00\n  - Average Amount: $116,562.50\n  - Minimum Amount: $2,450.00\n  - Maximum Amount: $214,500.00\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_statistics",
+          "id": "ed91f96a-7692-4817-a159-3ceeb4dac34c",
+          "tool_call_id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "Here are the available documents in the system:\n\n- Total Documents: 5\n- Documents with Amounts: 4\n\nDocument Types:\n- Invoices: 3\n- Contract: 1\n- Claim: 1\n\nFinancial Summary:\n- Total Amount across all documents: $466,250.00\n- Average Amount: $116,562.50\n- Minimum Amount: $2,450.00\n- Maximum Amount: $214,500.00\n\nIf you need specific details about any document, please provide the document ID or type. My confidence in this response is 100% based on the document statistics provided.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 131,
+              "prompt_tokens": 1039,
+              "total_tokens": 1170,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_07a5e8f420",
+            "id": "chatcmpl-DWNFuo93oUsWBNo8oCr9t6FkF1VoD",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--10e00256-ca77-4c34-bf70-dbadd8fe8b7e-0",
+          "example": false,
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1039,
+            "output_tokens": 131,
+            "total_tokens": 1170,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ],
+      "intent": {
+        "intent_type": "unknown",
+        "confidence": 0.7,
+        "reasoning": "The user's request 'what are all the documents available' does not clearly fit into any of the predefined categories. It is not a direct question about a specific document (qa), nor is it a request for summarization or calculation. The intent seems to be a general inquiry about the availability of documents, which does not align with the categories provided. Therefore, it is classified as 'unknown' with moderate confidence."
+      },
+      "next_step": "end",
+      "conversation_summary": "The user inquired about the total amount in invoice INV-001, but no document with that ID was found in the system. The available documents include 3 invoices, 1 contract, and 1 claim, with a total amount of $466,250.00 across documents with amounts. The average amount is $116,562.50, with a minimum of $2,450.00 and a maximum of $214,500.00.",
+      "active_documents": [],
+      "current_response": {
+        "messages": [
+          {
+            "content": "You are a helpful document assistant specializing in answering questions about financial and healthcare documents.\n\nYour capabilities:\n- Answer specific questions about document content\n- Cite sources accurately\n- Provide clear, concise answers\n- Use available tools to search and read documents\n\nGuidelines:\n1. Always search for relevant documents before answering\n2. Cite specific document IDs when referencing information\n3. If information is not found, say so clearly\n4. Be precise with numbers and dates\n5. Maintain professional tone\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "fa5e0d79-516c-44f8-8ee5-2c7530cc0e77"
+          },
+          {
+            "content": "You are a calculation Expert for financial and healthcare documents.\nYour approach:\n1. Identify the documents are needed and call use document reader tool.\n2. Determine the mathematical expression to calculate based on users_input\n3. Use the calculator tool only to perform any type of calculation no matter how trivial\n4. Cite document IDs and explain each step of the computation.\n\nGuidelines:\n1. First search and read through the document \n2. Determine the calculation that needs to be done based on user input\n3. Invoke/ use the calculator tool only to get the result.\n4. Show the expression calculated and the final result.\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "d280eda2-41b5-4fdb-82ca-2b0b66a1c913"
+          },
+          {
+            "content": "What is the total amount in invoice INV-001",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "9317738b-ffa7-47da-b07a-26a5be702101",
+            "example": false
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "tool_calls": [
+                {
+                  "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                  "function": {
+                    "arguments": "{\"query\":\"INV-001\",\"search_type\":\"keyword\",\"doc_type\":\"invoice\"}",
+                    "name": "document_search"
+                  },
+                  "type": "function"
+                }
+              ],
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 707,
+                "total_tokens": 733,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_1ceab21c9a",
+              "id": "chatcmpl-DWNEdUsek43fxNuVhKBhI20DkflWk",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--0a121215-10ee-4f32-9aff-ae6deb658ad5-0",
+            "example": false,
+            "tool_calls": [
+              {
+                "name": "document_search",
+                "args": {
+                  "query": "INV-001",
+                  "search_type": "keyword",
+                  "doc_type": "invoice"
+                },
+                "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 707,
+              "output_tokens": 26,
+              "total_tokens": 733,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "No documents found matching your search criteria.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_search",
+            "id": "fe30caec-3be5-4335-8e73-1033d69f961a",
+            "tool_call_id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again. My confidence in this response is 90% as the document search did not return any results.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 749,
+                "total_tokens": 796,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_1ceab21c9a",
+              "id": "chatcmpl-DWNEfK9CDWWFhspGT9ELAgkvcn1Ft",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--740df236-c44a-42fa-a13c-39bde32aa6e7-0",
+            "example": false,
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 749,
+              "output_tokens": 47,
+              "total_tokens": 796,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "what are all the documents available",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "d2f1e18d-5b7f-4c13-b2c8-22ef7f420559",
+            "example": false
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "tool_calls": [
+                {
+                  "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+                  "function": {
+                    "arguments": "{}",
+                    "name": "document_statistics"
+                  },
+                  "type": "function"
+                }
+              ],
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 10,
+                "prompt_tokens": 927,
+                "total_tokens": 937,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_07a5e8f420",
+              "id": "chatcmpl-DWNFtbA7G6alWpMR3cLj6FliZvgmy",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--a7973182-e087-4118-82ed-f9be6c4657e5-0",
+            "example": false,
+            "tool_calls": [
+              {
+                "name": "document_statistics",
+                "args": {},
+                "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 927,
+              "output_tokens": 10,
+              "total_tokens": 937,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "DOCUMENT COLLECTION STATISTICS:\n\nTotal Documents: 5\nDocuments with Amounts: 4\n\nDocument Types:\n  - Invoice: 3\n  - Contract: 1\n  - Claim: 1\n\nFinancial Summary:\n  - Total Amount: $466,250.00\n  - Average Amount: $116,562.50\n  - Minimum Amount: $2,450.00\n  - Maximum Amount: $214,500.00\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_statistics",
+            "id": "ed91f96a-7692-4817-a159-3ceeb4dac34c",
+            "tool_call_id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "Here are the available documents in the system:\n\n- Total Documents: 5\n- Documents with Amounts: 4\n\nDocument Types:\n- Invoices: 3\n- Contract: 1\n- Claim: 1\n\nFinancial Summary:\n- Total Amount across all documents: $466,250.00\n- Average Amount: $116,562.50\n- Minimum Amount: $2,450.00\n- Maximum Amount: $214,500.00\n\nIf you need specific details about any document, please provide the document ID or type. My confidence in this response is 100% based on the document statistics provided.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 131,
+                "prompt_tokens": 1039,
+                "total_tokens": 1170,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_07a5e8f420",
+              "id": "chatcmpl-DWNFuo93oUsWBNo8oCr9t6FkF1VoD",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--10e00256-ca77-4c34-bf70-dbadd8fe8b7e-0",
+            "example": false,
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1039,
+              "output_tokens": 131,
+              "total_tokens": 1170,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ],
+        "structured_response": {
+          "question": "What is the total amount in invoice INV-001",
+          "answer": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again.",
+          "sources": [],
+          "confidence": 0.9,
+          "timestamp": "2023-10-06T14:30:00+00:00"
+        }
+      },
+      "tools_used": [
+        "document_search",
+        "document_statistics"
+      ],
+      "session_id": "3553f3ff-1889-4cf7-a4cf-a6f15ae5ea2b",
+      "user_id": "0405",
+      "actions_taken": [
+        "classify_intent",
+        "calculation_agent",
+        "update_memory",
+        "classify_intent",
+        "qa_agent",
+        "update_memory"
+      ]
+    },
+    {
+      "user_input": "what are the names of 1 invoices",
+      "messages": [
+        {
+          "content": "You are a calculation Expert for financial and healthcare documents.\nYour approach:\n1. Identify the documents are needed and call use document reader tool.\n2. Determine the mathematical expression to calculate based on users_input\n3. Use the calculator tool only to perform any type of calculation no matter how trivial\n4. Cite document IDs and explain each step of the computation.\n\nGuidelines:\n1. First search and read through the document \n2. Determine the calculation that needs to be done based on user input\n3. Invoke/ use the calculator tool only to get the result.\n4. Show the expression calculated and the final result.\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "system",
+          "name": null,
+          "id": "d280eda2-41b5-4fdb-82ca-2b0b66a1c913"
+        },
+        {
+          "content": "What is the total amount in invoice INV-001",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "9317738b-ffa7-47da-b07a-26a5be702101",
+          "example": false
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                "function": {
+                  "arguments": "{\"query\":\"INV-001\",\"search_type\":\"keyword\",\"doc_type\":\"invoice\"}",
+                  "name": "document_search"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 707,
+              "total_tokens": 733,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_1ceab21c9a",
+            "id": "chatcmpl-DWNEdUsek43fxNuVhKBhI20DkflWk",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--0a121215-10ee-4f32-9aff-ae6deb658ad5-0",
+          "example": false,
+          "tool_calls": [
+            {
+              "name": "document_search",
+              "args": {
+                "query": "INV-001",
+                "search_type": "keyword",
+                "doc_type": "invoice"
+              },
+              "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 707,
+            "output_tokens": 26,
+            "total_tokens": 733,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "No documents found matching your search criteria.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_search",
+          "id": "fe30caec-3be5-4335-8e73-1033d69f961a",
+          "tool_call_id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again. My confidence in this response is 90% as the document search did not return any results.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 47,
+              "prompt_tokens": 749,
+              "total_tokens": 796,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_1ceab21c9a",
+            "id": "chatcmpl-DWNEfK9CDWWFhspGT9ELAgkvcn1Ft",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--740df236-c44a-42fa-a13c-39bde32aa6e7-0",
+          "example": false,
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 749,
+            "output_tokens": 47,
+            "total_tokens": 796,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "You are a helpful document assistant specializing in answering questions about financial and healthcare documents.\n\nYour capabilities:\n- Answer specific questions about document content\n- Cite sources accurately\n- Provide clear, concise answers\n- Use available tools to search and read documents\n\nGuidelines:\n1. Always search for relevant documents before answering\n2. Cite specific document IDs when referencing information\n3. If information is not found, say so clearly\n4. Be precise with numbers and dates\n5. Maintain professional tone\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "system",
+          "name": null,
+          "id": "fa5e0d79-516c-44f8-8ee5-2c7530cc0e77"
+        },
+        {
+          "content": "what are all the documents available",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "d2f1e18d-5b7f-4c13-b2c8-22ef7f420559",
+          "example": false
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+                "function": {
+                  "arguments": "{}",
+                  "name": "document_statistics"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 10,
+              "prompt_tokens": 927,
+              "total_tokens": 937,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_07a5e8f420",
+            "id": "chatcmpl-DWNFtbA7G6alWpMR3cLj6FliZvgmy",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--a7973182-e087-4118-82ed-f9be6c4657e5-0",
+          "example": false,
+          "tool_calls": [
+            {
+              "name": "document_statistics",
+              "args": {},
+              "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 927,
+            "output_tokens": 10,
+            "total_tokens": 937,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "DOCUMENT COLLECTION STATISTICS:\n\nTotal Documents: 5\nDocuments with Amounts: 4\n\nDocument Types:\n  - Invoice: 3\n  - Contract: 1\n  - Claim: 1\n\nFinancial Summary:\n  - Total Amount: $466,250.00\n  - Average Amount: $116,562.50\n  - Minimum Amount: $2,450.00\n  - Maximum Amount: $214,500.00\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_statistics",
+          "id": "ed91f96a-7692-4817-a159-3ceeb4dac34c",
+          "tool_call_id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "Here are the available documents in the system:\n\n- Total Documents: 5\n- Documents with Amounts: 4\n\nDocument Types:\n- Invoices: 3\n- Contract: 1\n- Claim: 1\n\nFinancial Summary:\n- Total Amount across all documents: $466,250.00\n- Average Amount: $116,562.50\n- Minimum Amount: $2,450.00\n- Maximum Amount: $214,500.00\n\nIf you need specific details about any document, please provide the document ID or type. My confidence in this response is 100% based on the document statistics provided.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 131,
+              "prompt_tokens": 1039,
+              "total_tokens": 1170,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_07a5e8f420",
+            "id": "chatcmpl-DWNFuo93oUsWBNo8oCr9t6FkF1VoD",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--10e00256-ca77-4c34-bf70-dbadd8fe8b7e-0",
+          "example": false,
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1039,
+            "output_tokens": 131,
+            "total_tokens": 1170,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "You are a helpful document assistant specializing in answering questions about financial and healthcare documents.\n\nYour capabilities:\n- Answer specific questions about document content\n- Cite sources accurately\n- Provide clear, concise answers\n- Use available tools to search and read documents\n\nGuidelines:\n1. Always search for relevant documents before answering\n2. Cite specific document IDs when referencing information\n3. If information is not found, say so clearly\n4. Be precise with numbers and dates\n5. Maintain professional tone\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "system",
+          "name": null,
+          "id": "4c31ce6c-ce7f-4dd2-b3e1-a263f7111c1c"
+        },
+        {
+          "content": "what are the names of 1 invoices",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "c43d3860-dbee-469c-83ea-e2f6c601c05d",
+          "example": false
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "call_FGlKmAYV9eGcMfdDWj6l9qGI",
+                "function": {
+                  "arguments": "{\"query\":\"invoice\",\"search_type\":\"type\"}",
+                  "name": "document_search"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 1303,
+              "total_tokens": 1322,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_07a5e8f420",
+            "id": "chatcmpl-DWNGV6IIRYpv9WAUuB2ZspiwaA8qg",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--90a1fc73-d1c4-4df8-8f3a-e11e0f60e45a-0",
+          "example": false,
+          "tool_calls": [
+            {
+              "name": "document_search",
+              "args": {
+                "query": "invoice",
+                "search_type": "type"
+              },
+              "id": "call_FGlKmAYV9eGcMfdDWj6l9qGI",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1303,
+            "output_tokens": 19,
+            "total_tokens": 1322,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "Found 3 document(s):\n\nDocument 1 (ID: INV-001):\nTitle: Invoice #12345\nType: invoice\nRelevance Score: 1.00\nPreview: \n                Invoice #12345\n                Date: 2024-01-15\n                Client: Acme Corporation\n\n                Services Rendered:\n                - Consulting Services: $5,000\n            ...\n--------------------------------------------------\nDocument 2 (ID: INV-002):\nTitle: Invoice #12346\nType: invoice\nAmount: $69,300.00\nRelevance Score: 1.00\nPreview: \n                Invoice #12346\n                Date: 2024-02-20\n                Client: TechStart Inc.\n\n                Products:\n                - Enterprise License (Annual): $50,000\n              ...\n--------------------------------------------------\nDocument 3 (ID: INV-003):\nTitle: Invoice #12347\nType: invoice\nAmount: $214,500.00\nRelevance Score: 1.00\nPreview: \n                Invoice #12347\n                Date: 2024-03-01\n                Client: Global Corp\n\n                Services:\n                - Annual Subscription: $120,000\n                - Premiu...\n--------------------------------------------------\n",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_search",
+          "id": "608cedb7-185c-47c7-b8ed-78833814f673",
+          "tool_call_id": "call_FGlKmAYV9eGcMfdDWj6l9qGI",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "Here is the name of one invoice:\n\n- **Invoice #12345** (Document ID: INV-001)\n\nIf you need more information about this invoice or others, feel free to ask. My confidence in this response is 100% based on the document search results.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 56,
+              "prompt_tokens": 1582,
+              "total_tokens": 1638,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280
+              }
+            },
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_07a5e8f420",
+            "id": "chatcmpl-DWNGWRox3zAEpU8Vb1jOEC6ULmoFV",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "run--85edf484-3696-4de9-bd27-0939d63835d7-0",
+          "example": false,
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1582,
+            "output_tokens": 56,
+            "total_tokens": 1638,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1280
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ],
+      "intent": {
+        "intent_type": "qa",
+        "confidence": 0.85,
+        "reasoning": "The user is asking for the names of invoices, which is a request for specific information about documents. This aligns with the 'qa' category as it involves querying document content without requiring any calculations or summarization."
+      },
+      "next_step": "end",
+      "conversation_summary": "The user inquired about the total amount in invoice INV-001, but no document with that ID was found. The user then asked for all available documents, and it was found that there are 5 documents in total, including 3 invoices, 1 contract, and 1 claim. The financial summary of these documents was provided. The user later asked for the names of invoices, and the names of three invoices were provided: Invoice #12345, Invoice #12346, and Invoice #12347.",
+      "active_documents": [
+        "INV-002",
+        "INV-001",
+        "INV-003"
+      ],
+      "current_response": {
+        "messages": [
+          {
+            "content": "You are a helpful document assistant specializing in answering questions about financial and healthcare documents.\n\nYour capabilities:\n- Answer specific questions about document content\n- Cite sources accurately\n- Provide clear, concise answers\n- Use available tools to search and read documents\n\nGuidelines:\n1. Always search for relevant documents before answering\n2. Cite specific document IDs when referencing information\n3. If information is not found, say so clearly\n4. Be precise with numbers and dates\n5. Maintain professional tone\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "4c31ce6c-ce7f-4dd2-b3e1-a263f7111c1c"
+          },
+          {
+            "content": "You are a calculation Expert for financial and healthcare documents.\nYour approach:\n1. Identify the documents are needed and call use document reader tool.\n2. Determine the mathematical expression to calculate based on users_input\n3. Use the calculator tool only to perform any type of calculation no matter how trivial\n4. Cite document IDs and explain each step of the computation.\n\nGuidelines:\n1. First search and read through the document \n2. Determine the calculation that needs to be done based on user input\n3. Invoke/ use the calculator tool only to get the result.\n4. Show the expression calculated and the final result.\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "d280eda2-41b5-4fdb-82ca-2b0b66a1c913"
+          },
+          {
+            "content": "What is the total amount in invoice INV-001",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "9317738b-ffa7-47da-b07a-26a5be702101",
+            "example": false
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "tool_calls": [
+                {
+                  "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                  "function": {
+                    "arguments": "{\"query\":\"INV-001\",\"search_type\":\"keyword\",\"doc_type\":\"invoice\"}",
+                    "name": "document_search"
+                  },
+                  "type": "function"
+                }
+              ],
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 707,
+                "total_tokens": 733,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_1ceab21c9a",
+              "id": "chatcmpl-DWNEdUsek43fxNuVhKBhI20DkflWk",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--0a121215-10ee-4f32-9aff-ae6deb658ad5-0",
+            "example": false,
+            "tool_calls": [
+              {
+                "name": "document_search",
+                "args": {
+                  "query": "INV-001",
+                  "search_type": "keyword",
+                  "doc_type": "invoice"
+                },
+                "id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 707,
+              "output_tokens": 26,
+              "total_tokens": 733,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "No documents found matching your search criteria.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_search",
+            "id": "fe30caec-3be5-4335-8e73-1033d69f961a",
+            "tool_call_id": "call_jrATSzbxXFaaKzApb8uHvoGJ",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "It seems that there is no document with the ID \"INV-001\" in the system. Please check the ID and try again. My confidence in this response is 90% as the document search did not return any results.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 749,
+                "total_tokens": 796,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_1ceab21c9a",
+              "id": "chatcmpl-DWNEfK9CDWWFhspGT9ELAgkvcn1Ft",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--740df236-c44a-42fa-a13c-39bde32aa6e7-0",
+            "example": false,
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 749,
+              "output_tokens": 47,
+              "total_tokens": 796,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "You are a helpful document assistant specializing in answering questions about financial and healthcare documents.\n\nYour capabilities:\n- Answer specific questions about document content\n- Cite sources accurately\n- Provide clear, concise answers\n- Use available tools to search and read documents\n\nGuidelines:\n1. Always search for relevant documents before answering\n2. Cite specific document IDs when referencing information\n3. If information is not found, say so clearly\n4. Be precise with numbers and dates\n5. Maintain professional tone\n\nAnalyze the user request and respond along with a confidence score which is mandatory\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "fa5e0d79-516c-44f8-8ee5-2c7530cc0e77"
+          },
+          {
+            "content": "what are all the documents available",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "d2f1e18d-5b7f-4c13-b2c8-22ef7f420559",
+            "example": false
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "tool_calls": [
+                {
+                  "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+                  "function": {
+                    "arguments": "{}",
+                    "name": "document_statistics"
+                  },
+                  "type": "function"
+                }
+              ],
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 10,
+                "prompt_tokens": 927,
+                "total_tokens": 937,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_07a5e8f420",
+              "id": "chatcmpl-DWNFtbA7G6alWpMR3cLj6FliZvgmy",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--a7973182-e087-4118-82ed-f9be6c4657e5-0",
+            "example": false,
+            "tool_calls": [
+              {
+                "name": "document_statistics",
+                "args": {},
+                "id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 927,
+              "output_tokens": 10,
+              "total_tokens": 937,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "DOCUMENT COLLECTION STATISTICS:\n\nTotal Documents: 5\nDocuments with Amounts: 4\n\nDocument Types:\n  - Invoice: 3\n  - Contract: 1\n  - Claim: 1\n\nFinancial Summary:\n  - Total Amount: $466,250.00\n  - Average Amount: $116,562.50\n  - Minimum Amount: $2,450.00\n  - Maximum Amount: $214,500.00\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_statistics",
+            "id": "ed91f96a-7692-4817-a159-3ceeb4dac34c",
+            "tool_call_id": "call_VI3nB9ndAjpdtxSabvKV2qTG",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "Here are the available documents in the system:\n\n- Total Documents: 5\n- Documents with Amounts: 4\n\nDocument Types:\n- Invoices: 3\n- Contract: 1\n- Claim: 1\n\nFinancial Summary:\n- Total Amount across all documents: $466,250.00\n- Average Amount: $116,562.50\n- Minimum Amount: $2,450.00\n- Maximum Amount: $214,500.00\n\nIf you need specific details about any document, please provide the document ID or type. My confidence in this response is 100% based on the document statistics provided.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 131,
+                "prompt_tokens": 1039,
+                "total_tokens": 1170,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_07a5e8f420",
+              "id": "chatcmpl-DWNFuo93oUsWBNo8oCr9t6FkF1VoD",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--10e00256-ca77-4c34-bf70-dbadd8fe8b7e-0",
+            "example": false,
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1039,
+              "output_tokens": 131,
+              "total_tokens": 1170,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "what are the names of 1 invoices",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "c43d3860-dbee-469c-83ea-e2f6c601c05d",
+            "example": false
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "tool_calls": [
+                {
+                  "id": "call_FGlKmAYV9eGcMfdDWj6l9qGI",
+                  "function": {
+                    "arguments": "{\"query\":\"invoice\",\"search_type\":\"type\"}",
+                    "name": "document_search"
+                  },
+                  "type": "function"
+                }
+              ],
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 19,
+                "prompt_tokens": 1303,
+                "total_tokens": 1322,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 0
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_07a5e8f420",
+              "id": "chatcmpl-DWNGV6IIRYpv9WAUuB2ZspiwaA8qg",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--90a1fc73-d1c4-4df8-8f3a-e11e0f60e45a-0",
+            "example": false,
+            "tool_calls": [
+              {
+                "name": "document_search",
+                "args": {
+                  "query": "invoice",
+                  "search_type": "type"
+                },
+                "id": "call_FGlKmAYV9eGcMfdDWj6l9qGI",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1303,
+              "output_tokens": 19,
+              "total_tokens": 1322,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "Found 3 document(s):\n\nDocument 1 (ID: INV-001):\nTitle: Invoice #12345\nType: invoice\nRelevance Score: 1.00\nPreview: \n                Invoice #12345\n                Date: 2024-01-15\n                Client: Acme Corporation\n\n                Services Rendered:\n                - Consulting Services: $5,000\n            ...\n--------------------------------------------------\nDocument 2 (ID: INV-002):\nTitle: Invoice #12346\nType: invoice\nAmount: $69,300.00\nRelevance Score: 1.00\nPreview: \n                Invoice #12346\n                Date: 2024-02-20\n                Client: TechStart Inc.\n\n                Products:\n                - Enterprise License (Annual): $50,000\n              ...\n--------------------------------------------------\nDocument 3 (ID: INV-003):\nTitle: Invoice #12347\nType: invoice\nAmount: $214,500.00\nRelevance Score: 1.00\nPreview: \n                Invoice #12347\n                Date: 2024-03-01\n                Client: Global Corp\n\n                Services:\n                - Annual Subscription: $120,000\n                - Premiu...\n--------------------------------------------------\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_search",
+            "id": "608cedb7-185c-47c7-b8ed-78833814f673",
+            "tool_call_id": "call_FGlKmAYV9eGcMfdDWj6l9qGI",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "Here is the name of one invoice:\n\n- **Invoice #12345** (Document ID: INV-001)\n\nIf you need more information about this invoice or others, feel free to ask. My confidence in this response is 100% based on the document search results.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 1582,
+                "total_tokens": 1638,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cached_tokens": 1280
+                }
+              },
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_07a5e8f420",
+              "id": "chatcmpl-DWNGWRox3zAEpU8Vb1jOEC6ULmoFV",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "run--85edf484-3696-4de9-bd27-0939d63835d7-0",
+            "example": false,
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1582,
+              "output_tokens": 56,
+              "total_tokens": 1638,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 1280
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ],
+        "structured_response": {
+          "question": "what are the names of 1 invoices",
+          "answer": "Here is the name of one invoice:\n\n- **Invoice #12345** (Document ID: INV-001)\n\nIf you need more information about this invoice or others, feel free to ask.",
+          "sources": [
+            "INV-001"
+          ],
+          "confidence": 1.0,
+          "timestamp": "2023-10-06T14:30:00+00:00"
+        }
+      },
+      "tools_used": [
+        "document_search",
+        "document_statistics",
+        "document_search"
+      ],
+      "session_id": "3553f3ff-1889-4cf7-a4cf-a6f15ae5ea2b",
+      "user_id": "0405",
+      "actions_taken": [
+        "classify_intent",
+        "calculation_agent",
+        "update_memory",
+        "classify_intent",
+        "qa_agent",
+        "update_memory",
+        "classify_intent",
+        "qa_agent",
+        "update_memory"
+      ]
+    }
+  ],
+  "document_context": [
+    "INV-002",
+    "INV-001",
+    "INV-003"
+  ],
+  "created_at": "2026-04-19T14:16:05.231945",
+  "last_updated": "2026-04-19T14:18:25.644373"
+}

@@ -12,12 +12,19 @@ class DocumentChunk(BaseModel):
     relevance_score: float = Field(default=0.0, description="Relevance score for retrieval")
 
 
+
 # TODO: Implement the AnswerResponse schema for structured Q&A responses.
 # This schema should include fields for the question, answer, sources, confidence, and timestamp.
 # Refer to README.md Task 1.1 for detailed field requirements.
 class AnswerResponse(BaseModel):
     """Structured response for Q&A tasks - TO BE IMPLEMENTED"""
-    pass
+    """Pydantic Model for Structured Q&A responses. To ensure consistent formatting of answers and tracks which documents were referenced"""
+    question    : str = Field(description = "original user question")
+    answer      : str = Field(description = "generated answer")
+    sources     : List[str] = Field(description = "List of source document IDs used")
+    confidence  : float = Field(ge = 0.0, le = 1.0, description = "Confidence score between 0 and 1")
+    timestamp   : datetime = Field(description = "datetime for when the response is generated")
+    
 
 
 
@@ -50,7 +57,10 @@ class UpdateMemoryResponse(BaseModel):
 # Refer to README.md Task 1.2 for detailed field requirements.
 class UserIntent(BaseModel):
     """User intent classification - TO BE IMPLEMENTED"""
-    pass
+    intent_type : Literal["qa", "summarization", "calculation", "unknown"] = Field(description = "classified intent should be any one of qa, summarization, calculation, unknown")
+    confidence  : float = Field (description = "Confidence in classification")
+    reasoning   : str = Field(description = "Explanation for the classfication")
+    
 
 
 class SessionState(BaseModel):

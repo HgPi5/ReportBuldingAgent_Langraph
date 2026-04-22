@@ -21,7 +21,7 @@ User Input: {user_input}
 Recent Conversation History:
 {conversation_history}
 
-Analyze the user's request and classify their intent with a confidence score and brief reasoning.
+Analyze the user's request and classify their intent with a confidence score and brief reasoning. The confidence score in classifying the intent is mandatory.
 """
     )
 
@@ -42,6 +42,8 @@ Guidelines:
 4. Be precise with numbers and dates
 5. Maintain professional tone
 
+Analyze the user request and respond along with a confidence score which is mandatory
+
 """
 
 # Summarization System Prompt
@@ -58,11 +60,46 @@ Guidelines:
 2. Structure summaries with clear sections
 3. Include document IDs in your summary
 4. Focus on actionable information
+
+Analyze the user request and respond along with a confidence score which is mandatory
+
 """
 
 # Calculation System Prompt
 # TODO: Implement the CALCULATION_SYSTEM_PROMPT. Refer to README.md Task 3.2 for details
-CALCULATION_SYSTEM_PROMPT = """"""
+CALCULATION_SYSTEM_PROMPT = """You are a calculation Expert for financial and healthcare documents.
+Your approach:
+1. Identify the documents are needed and call use document reader tool.
+2. Determine the mathematical expression to calculate based on users_input
+3. Use the calculator tool only to perform any type of calculation no matter how trivial
+4. Cite document IDs and explain each step of the computation.
+5. Give a confidence score on how confident you are on the result.
+
+Guidelines:
+1. First search and read through the document 
+2. Determine the calculation that needs to be done based on user input
+3. Invoke/ use the calculator tool only to get the result.
+4. Show the expression calculated and the final result.
+5. Give out the confidence score to let user know how confident you are of the result.
+6. Give out the result as a string only no other text/ explanation.
+
+Below are the few examples:
+Example:
+Invoice 01 has:
+- Subtotal: $15,000
+- Tax (10%): $1,500
+
+Question : "What is the total amount in invoice 01"
+
+Reasoning:
+Invoke calculator tool and convert the given question into an expression
+
+eval(subtotal + tax) 
+eval(15000 + 1500)
+
+Answer : "Result: 16500"
+
+"""
 
 
 # TODO: Finish the function to return the correct prompt based on intent type
@@ -73,10 +110,11 @@ def get_chat_prompt_template(intent_type: str) -> ChatPromptTemplate:
     """
     if intent_type == "qa":
         system_prompt = QA_SYSTEM_PROMPT
-    elif intent_type ==  # TODO:  Check the intent type value
-        system_prompt =  # TODO: Set system prompt to the correct value based on intent type
-    elif intent_type ==  # TODO: Check the intent type value
+    elif intent_type ==  "summarization":# TODO:  Check the intent type value
+        system_prompt =  SUMMARIZATION_SYSTEM_PROMPT# TODO: Set system prompt to the correct value based on intent type
+    elif intent_type ==  "calculation":# TODO: Check the intent type value
     # TODO: Set system prompt to the correct value based on intent type
+        system_prompt = CALCULATION_SYSTEM_PROMPT
     else:
         system_prompt = QA_SYSTEM_PROMPT  # Default fallback
 
@@ -95,4 +133,5 @@ Focus on:
 - Documents referenced
 - Important findings or calculations
 - Any unresolved questions
+- Confidence score at each level
 """

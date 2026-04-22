@@ -62,12 +62,43 @@ class ToolLogger:
 # TODO: Implement the calculator tool using the @tool decorator.
 # This tool should safely evaluate mathematical expressions and log its usage.
 # Refer to README.md Task 4.1 for detailed implementation requirements.
+
 def create_calculator_tool(logger: ToolLogger):
     """
     Creates a calculator tool - TO BE IMPLEMENTED
     """
     # Your implementation here
-    pass
+
+    @tool
+    def calculator(expression: str) -> str:
+        """
+        Use this tool for ALL mathematical calculations.
+        Do not compute manually.
+        Input should be a valid mathematical expression.
+        """
+        try:
+            # Checking for characters which are only typical to expressions
+            if not re.fullmatch(r"[\d\s\.\+\-\*\/\(\)]+", expression):
+                raise ValueError("Invalid characters in expression")
+            
+            result = eval(expression, {"__builtins__": {}}, {})
+
+            logger.log_tool_use(
+                tool_name = "calculator",
+                input_data = expression,
+                output_data = result
+            )
+
+            return f"Result : {result}"
+            
+        except Exception as e:
+            logger.log_tool_use(
+                tool_name = "calculator",
+                input_data = expression,
+                error = str(e)
+            )
+            return str(e)
+    return calculator
 
 
 def create_document_search_tool(retriever, logger: ToolLogger):
