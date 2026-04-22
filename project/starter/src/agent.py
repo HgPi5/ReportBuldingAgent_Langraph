@@ -51,6 +51,7 @@ class AgentState(TypedDict):
 
 def invoke_react_agent(response_schema: type[BaseModel], messages: List[BaseMessage], llm, tools) -> (
 Dict[str, Any], List[str]):
+    print("In invoke_react_agent Node")
     llm_with_tools = llm.bind_tools(
         tools
     )
@@ -75,6 +76,7 @@ def classify_intent(state: AgentState, config: RunnableConfig) -> AgentState:
     Classify user intent and update next_step. Also records that this
     function executed by appending "classify_intent" to actions_taken.
     """
+    print("In classify_intent Node")
 
     llm = config.get("configurable", {}).get("llm")
     history = state.get("messages", [])
@@ -118,6 +120,7 @@ def qa_agent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Handle Q&A tasks and record the action.
     """
+    print("In qa_agent Node")
     llm = config.get("configurable", {}).get("llm")
     tools = config.get("configurable", {}).get("tools")
 
@@ -144,6 +147,7 @@ def summarization_agent(state: AgentState, config: RunnableConfig) -> AgentState
     """
     Handle summarization tasks and record the action.
     """
+    print("In summarization_agent Node")
     llm = config.get("configurable", {}).get("llm")
     tools = config.get("configurable", {}).get("tools")
 
@@ -171,6 +175,7 @@ def calculation_agent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Handle calculation tasks and record the action.
     """
+    print("In calculation_agent Node")
     llm = config.get("configurable", {}).get("llm")
     tools = config.get("configurable", {}).get("tools")
 
@@ -182,7 +187,7 @@ def calculation_agent(state: AgentState, config: RunnableConfig) -> AgentState:
     }).to_messages()
 
     result, tools_used = invoke_react_agent(CalculationResponse, messages, llm, tools)
-
+    print(result)
 
     return {
        "messages": result.get("messages", []),
@@ -200,7 +205,7 @@ def update_memory(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Update conversation memory and record the action.
     """
-
+    print("In update_memory Node")
     # TODO: Retrieve the LLM from config
     llm = config.get("configurable", {}).get("llm")
 
@@ -230,6 +235,7 @@ def update_memory(state: AgentState, config: RunnableConfig) -> AgentState:
 
 def should_continue(state: AgentState) -> str:
     """Router function"""
+    print("In should_continue Node")
     return state.get("next_step", "end")
 
     # TODO: Complete the create_workflow function. Refer to README.md Task 2.5
@@ -238,6 +244,7 @@ def create_workflow(llm, tools):
     Creates the LangGraph agents.
     Compiles the workflow with an InMemorySaver checkpointer to persist state.
     """
+    print("In create_workflow Node")
     workflow = StateGraph(AgentState)
 
     # TODO: Add all the nodes to the workflow by calling workflow.add_node(...)

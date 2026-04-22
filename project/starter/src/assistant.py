@@ -157,10 +157,24 @@ class DocumentAssistant:
                         final_state["active_documents"]
                     ))
                 self._save_session()
+
+            # def extract_tool_result(messages):
+            #     for msg in reversed(messages):
+            #         # ToolMessage usually has a 'content' attribute
+            #         if msg.__class__.__name__ == "ToolMessage":
+            #             return msg.content
+            #     return None
+            # tool_result = None
+
+            # if final_state.get("messages"):
+            #     tool_result = extract_tool_result(final_state["messages"])
+            cal_res = final_state.get("structured_response").result if final_state.get("structured_response") else None
+            
             return {
                 "success": True,
                 "response": final_state.get("messages")[-1].content if final_state.get("messages") else None,
                 "intent": final_state.get("intent").dict() if final_state.get("intent") else None,
+                "result": cal_res,
                 "tools_used": final_state.get("tools_used", []),
                 "sources": final_state.get("active_documents", []),
                 "actions_taken": final_state.get("actions_taken", []),

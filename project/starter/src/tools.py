@@ -72,32 +72,38 @@ def create_calculator_tool(logger: ToolLogger):
     @tool
     def calculator(expression: str) -> str:
         """
-        Use this tool for ALL mathematical calculations.
-        Do not compute manually.
+        Use ONLY THIS tool for ALL mathematical calculations.
+        DO NOT compute manually.
         Input should be a valid mathematical expression.
+        Args:
+        expression. The mathematical expression to evaluate(eg: "2 * 3" or "5000 + 1000")
+        
+        Result: The result of the calculation as string or error message
         """
         try:
             # Checking for characters which are only typical to expressions
             if not re.fullmatch(r"[\d\s\.\+\-\*\/\(\)]+", expression):
                 raise ValueError("Invalid characters in expression")
             
-            result = eval(expression, {"__builtins__": {}}, {})
+            res = eval(expression, {"__builtins__": {}}, {})
 
             logger.log_tool_use(
-                tool_name = "calculator",
-                input_data = expression,
-                output_data = result
+                "calculator",
+                {"expression": expression},
+                {"result": res}
             )
 
-            return f"Result : {result}"
+            return str(res)
             
         except Exception as e:
+            err = f"Error calculating the expression: {str(e)}"
             logger.log_tool_use(
-                tool_name = "calculator",
-                input_data = expression,
-                error = str(e)
+                "calculator",
+                {"expression" : expression},
+                {"error": str(err)}
             )
-            return str(e)
+            return str(err)
+            
     return calculator
 
 

@@ -116,6 +116,8 @@ def main():
                     print(f"\nSOURCES: {', '.join(result['active_documents'])}", color='blue')
                 if result.get("tools_used"):
                     print(f"\nTOOLS USED: {', '.join(result['tools_used'])}", color='magenta')
+                # if result.get("response"):
+                #     print(f"Result from Calculation: {result["response"].split(':', 1)[1]}")
                 if result.get("summary"):
                     print(f"\nCONVERSATION SUMMARY: {result['summary']}", color='cyan')
 
